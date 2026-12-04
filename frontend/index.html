@@ -1,22 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="index.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="index.css">
 </head>
 <body>
-    <div class="card">
-        <img src="john.png" alt="username" id="user-img">
-        <h3 id="user-name">"John Doe"</h3>
-        <p id="user-gender">Male</p>
-        <button onclick="toggleUser()">toggle user</button> <br>
-        <button onclick="randomUser()">random user</button>
-
+    <div class="navbar">
+        <a href="/">Home</a>
+        <a href="manage-users.html">manage users
+        </a>
+        <a href="leetcode-stats.html">LeetCode Stats</a>
+        <a href="codeforces-stats.html">Codeforces Stats</a>
+        <a href="quip-posts.html">Quip Posts</a>
+        <a href="ask-gemini.html">Ask Gemini</a>
     </div>
-    <h1>Hello from Html ! </h1>
-    <h2>Hello from chaitanya</h2>
+    <div class="card">   
+        <img src="john.png" alt="user image" id="user-image">
+        <h3 id="user-name">John DOe</h3>
+        <p id="user-gender">Male</p>
+        <button onclick="toggleUser()">Toggle User</button>
+        <br>
+        <button onclick="randomUser()"> Random User</button>
+    </div>
+    <!--<h1>Hello from html</h1>  -->
+
     <script src="index.js"></script>
 </body>
 </html>

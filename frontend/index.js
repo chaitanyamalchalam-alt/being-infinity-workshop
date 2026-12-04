@@ -1,55 +1,45 @@
-alert("Hello from Chaitanya");
-var users = [
+//alert("hello from bhargavi khande");
+var users=[
     {
-        "name": "John Doe",
-        "gender": "Male",
+        name: "John Doe",
+        "gender": "male",
         "image": "john.png"
     },
     {
-        "name": "Jane Doe",
-        "gender": "Female",
+        name: "Jane Doe",
+        "gender": "female",
         "image": "jane.png"
     }
 ]
-
-var currentUserIndex = 0;
-
-// in index.html
-// <button onclick="toggleUser()"> Toggle User </button>
+var curId=0;
 
 function toggleUser() {
-    currentUserIndex = (currentUserIndex+ 1) % users.length;
-
-    var userImage = document.getElementById("user-img");
+    curId = (curId + 1) % users.length;
+    var userImage = document.getElementById("user-image");
     var userName = document.getElementById("user-name");
-    var userGender = document.getElementById("user-gender");
-
-    userImage.src = users[currentUserIndex].image;
-    userName.innerHTML = users[currentUserIndex].name;
-    userGender.innerHTML = users[currentUserIndex].gender;
+    var userGender=document.getElementById("user-gender");
+    
+    userImage.src = users[curId].image;
+    userName.innerHTML = users[curId].name;
+    userGender.innerHTML=users[curId].gender;
+    
 }
+
 function randomUser() {
-
     fetch("https://randomuser.me/api/")
-        .then(function(res) {
-            return res.json();
-        })
-        .then(function(data) {
+    .then(function(res){
+        return res.json();
+    })
+    .then(function(data){
+        var userImage = document.getElementById("user-image");
+        var userName = document.getElementById("user-name");
+        var userGender=document.getElementById("user-gender"); 
 
-            var userImage = document.getElementById("user-img");
-            var userName = document.getElementById("user-name");
-            var userGender = document.getElementById("user-gender");
-
-            userImage.src = data.results[0].picture.large;
-
-            userName.innerHTML =
-                data.results[0].name.first + " " +
-                data.results[0].name.last;
-
-            userGender.innerHTML = data.results[0].gender;
-
-        })
-        .catch(function(err) {
-            console.log(err);
-        });
+        userImage.src = data.results[0].picture.large;
+        userName.innerHTML = data.results[0].name.first + " " + data.results[0].name.last;
+        userGender.innerHTML=data.results[0].gender;
+    })
+    .catch(function(err){
+        console.log(err);
+    })   
 }
